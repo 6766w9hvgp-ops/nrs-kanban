@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新零售部 · 12 月目标经营工作台</title>
+<style>
+  :root{
+    --ink:#12212f; --ink2:#5b6876; --ink3:#8b98a6;
+    --bg:#f4f6fa; --card:#fff; --line:#e6ecf3;
+    --blue:#1b4b7a; --blue2:#2f6fed; --green:#16a34a; --red:#c0392b; --amber:#c98a0a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;line-height:1.5;overflow-x:hidden}
+  .wrap{max-width:960px;margin:0 auto;padding-bottom:40px}
+
+  header{background:linear-gradient(135deg,#0f2f4f,#1b4b7a);color:#fff;padding:26px 20px 22px}
+  header h1{font-size:21px;font-weight:700;letter-spacing:.5px}
+  header .sub{font-size:12.5px;color:#a8c2dd;margin-top:6px}
+  .badge{display:inline-block;font-size:11px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:20px;margin-left:6px;vertical-align:2px}
+
+  .hero{background:var(--card);margin:-14px 14px 0;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(20,40,70,.08)}
+  .hero .num{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.5px}
+  .hero .num small{font-size:15px;color:var(--ink2);font-weight:600;letter-spacing:0}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .hero .pace{text-align:right;font-size:12px;color:var(--ink2);line-height:1.7}
+  .hero .pace b{display:block;font-size:24px;color:var(--red)}
+  .bar{height:10px;background:#e8edf5;border-radius:6px;overflow:hidden;margin-top:16px}
+  .bar>i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
+  .bmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-top:8px}
+
+  h2{font-size:15px;font-weight:700;margin:24px 20px 10px;color:#0f2f4f;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:3px;height:14px;background:var(--blue2);border-radius:2px}
+  .card{background:var(--card);margin:0 14px;border-radius:16px;box-shadow:0 2px 12px rgba(20,40,70,.06);overflow:hidden}
+  .card.pad{padding:14px 16px}
+
+  .rank{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .rank:last-child{border-bottom:0}
+  .rank .no{width:22px;font-size:13px;font-weight:800;color:var(--ink3);text-align:center;flex:none}
+  .rank.top1 .no{color:#c9a227}
+  .rank .who{width:72px;flex:none;font-size:14px;font-weight:700}
+  .rank .who .miss{display:block;font-size:10px;font-weight:600;color:var(--red);background:#fdecea;border-radius:4px;padding:1px 5px;margin-top:3px;width:fit-content}
+  .rank .track{flex:1;height:8px;background:#eef2f7;border-radius:5px;overflow:hidden}
+  .rank .track>i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#5b96ff);border-radius:5px}
+  .rank .val{width:86px;flex:none;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .rank .val em{display:block;font-style:normal;font-size:10.5px;font-weight:500;color:var(--ink3)}
+
+  table{width:100%;border-collapse:collapse}
+  th{background:#f7f9fc;color:#33506e;font-size:11.5px;font-weight:600;padding:10px 12px;text-align:left;white-space:nowrap}
+  td{padding:11px 12px;font-size:13px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+  td.n,th.n{text-align:right}
+  td.name{font-weight:600}
+  .ok{color:var(--green)} .bad{color:var(--red)} .mid{color:var(--amber)}
+
+  .live{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 14px}
+  .live .li{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 2px 12px rgba(20,40,70,.06)}
+  .live .k{font-size:11px;color:var(--ink3)}
+  .live .v{font-size:24px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
+  .live .v small{font-size:11px;font-weight:600;color:var(--ink2)}
+  .live .s{font-size:10.5px;color:var(--ink3);margin-bottom:8px}
+  .live .bar{height:6px;margin-top:0}
+
+  .trend{display:flex;align-items:flex-end;gap:3px;height:96px;padding:10px 14px 0;overflow:hidden}
+  .trend .col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;overflow:hidden}
+  .trend .col>i{width:100%;background:#cfe0f7;border-radius:3px 3px 0 0;min-height:2px}
+  .trend .col.hi>i{background:var(--blue2)}
+  .trend .col span{font-size:8px;color:var(--ink3);white-space:nowrap;letter-spacing:-.4px}
+  .trend-x{display:flex;justify-content:space-between;font-size:10px;color:var(--ink3);padding:6px 16px 12px}
+
+  .foot{text-align:center;font-size:11px;color:var(--ink3);margin-top:26px;line-height:1.9}
+  .foot a{color:var(--blue2);text-decoration:none}
+  @media(max-width:520px){
+    .live{grid-template-columns:1fr}
+    .hero .num{font-size:31px}
+    .hero .pace b{font-size:20px}
+    .rank .who{width:64px;font-size:13px}
+    .rank .val{width:78px;font-size:12px}
+    .rank .val em{font-size:9.5px}
+    th{font-size:10.5px;padding:9px 8px}
+    td{padding:10px 8px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>新零售部 · 12 月目标经营工作台</h1>
+    <div class="sub" id="subtitle">加载中…</div>
+  </header>
+
+  <div class="hero">
+    <div class="row">
+      <div>
+        <div class="num" id="mtd">—<small> 万 / — 万</small></div>
+        <div style="font-size:12px;color:var(--ink2);margin-top:6px" id="mtdsub">本月累计 GMV</div>
+      </div>
+      <div class="pace">总盘达成率<b id="rate">—</b>时间进度 <span id="timepace">—</span></div>
+    </div>
+    <div class="bar"><i id="bar" style="width:0;background:var(--red)"></i></div>
+    <div class="bmeta"><span id="gap1"></span><span id="gap2"></span></div>
+  </div>
+
+  <h2>个人排行</h2>
+  <div class="card" id="rank"></div>
+
+  <h2>平台达成</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>渠道</th><th class="n">月目标</th><th class="n">昨日</th><th class="n">月累计</th><th class="n">达成率</th></tr></thead>
+      <tbody id="plat"></tbody>
+    </table>
+  </div>
+
+  <h2>直播间</h2>
+  <div class="live" id="live"></div>
+
+  <h2>近 10 天 GMV</h2>
+  <div class="card" style="padding-bottom:0">
+    <div class="trend" id="trend"></div>
+    <div class="trend-x"><span id="tx0">—</span><span id="tx1">—</span></div>
+  </div>
+
+  <div class="foot">
+    数据每日 09:00 更新 · 填报截止前一日 21:30<br>
+    <a id="sheetlink" href="#" target="_blank" rel="noopener">打开填报表格 →</a><br>
+    <span id="updated">—</span>
+  </div>
+</div>
+
+<script>
+const SHEET_URL = "https://doc.weixin.qq.com/smartsheet/s3_AL0AEHgPAK8CNzWVthuw0QLuwh1om_a?scode=AN0AYgd5ABEHhNBVu0AL0AEHgPAK8";
+document.getElementById('sheetlink').href = SHEET_URL;
+
+const fmt = v => (v==null?0:v).toLocaleString('zh-CN',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct = (a,b) => b ? (a/b*100) : 0;
+
+function cls(r, pace){
+  if(r>=pace) return 'ok';
+  if(r>=pace*0.7) return 'mid';
+  return 'bad';
+}
+
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(e=>{
+  document.getElementById('subtitle').textContent='数据加载失败：'+e.message;
+});
+
+function render(d){
+  const t=d.total, tp=pct(t.mtd,t.target), timeP=pct(d.days_elapsed,d.month_days);
+  document.getElementById('subtitle').textContent =
+    `数据截至 ${d.day} 21:30 · 本月第 ${d.days_elapsed} 天 / 共 ${d.month_days} 天`;
+  document.getElementById('mtd').innerHTML = `${fmt(t.mtd)}<small> 万 / ${fmt(t.target)} 万</small>`;
+  document.getElementById('mtdsub').textContent = `本月累计 GMV · 昨日 ${fmt(t.yest)} 万`;
+  document.getElementById('rate').textContent = tp.toFixed(1)+'%';
+  document.getElementById('rate').style.color = tp>=timeP ? 'var(--green)' : 'var(--red)';
+  document.getElementById('timepace').textContent = timeP.toFixed(0)+'%';
+  const bar=document.getElementById('bar');
+  bar.style.width = Math.min(100,tp).toFixed(1)+'%';
+  bar.style.background = tp>=timeP ? 'var(--green)' : 'var(--red)';
+  document.getElementById('gap1').textContent =
+    (tp>=timeP?'跑在时间进度前 ':'落后时间进度 ') + Math.abs(tp-timeP).toFixed(1) + ' 个点';
+  document.getElementById('gap2').textContent = '距目标还差 ' + fmt(Math.max(0,t.target-t.mtd)) + ' 万';
+
+  // 排行
+  const people=[...d.people].sort((a,b)=>b.mtd-a.mtd);
+  const maxv = Math.max(1, ...people.map(p=>p.mtd));
+  document.getElementById('rank').innerHTML = people.map((p,i)=>`
+    <div class="rank ${i===0&&p.mtd>0?'top1':''}">
+      <div class="no">${i===0&&p.mtd>0?'🥇':i+1}</div>
+      <div class="who">${p.name}${p.filled?'':'<span class="miss">未填报</span>'}</div>
+      <div class="track"><i style="width:${(p.mtd/maxv*100).toFixed(1)}%"></i></div>
+      <div class="val">${fmt(p.mtd)} 万<em>昨日 ${fmt(p.yest)} · 占 ${p.share.toFixed(1)}%</em></div>
+    </div>`).join('');
+
+  // 平台
+  document.getElementById('plat').innerHTML = d.platforms.map(p=>{
+    const r=pct(p.mtd,p.target);
+    const c=cls(r,timeP);
+    return `<tr><td class="name">${p.name}</td><td class="n">${fmt(p.target)}</td>
+      <td class="n">${fmt(p.yest)}</td><td class="n">${fmt(p.mtd)}</td>
+      <td class="n ${c}">${p.target?r.toFixed(1)+'%':'—'}</td></tr>`;
+  }).join('');
+
+  // 直播
+  const L=d.live;
+  const ordR=pct(L.order.mtd,L.order.target), realR=pct(L.rate.mtd,1), costR=pct(L.cost.mtd,1);
+  document.getElementById('live').innerHTML = `
+    <div class="li"><div class="k">团购券成交</div>
+      <div class="v">${L.order.mtd.toFixed(0)}<small> / ${L.order.target.toFixed(0)} 单</small></div>
+      <div class="s">昨日 ${L.order.yest.toFixed(0)} 单 · 达成 ${ordR.toFixed(1)}%</div>
+      <div class="bar"><i style="width:${Math.min(100,ordR)}%;background:var(--blue2)"></i></div></div>
+    <div class="li"><div class="k">整体核销率</div>
+      <div class="v">${realR.toFixed(1)}<small>% / ${L.rate.target.toFixed(0)}%</small></div>
+      <div class="s">核销 ${L.rate.mtd_n.toFixed(0)} 单 · 留资 ${L.leads.toFixed(0)}</div>
+      <div class="bar"><i style="width:${Math.min(100,pct(realR,L.rate.target))}%;background:var(--green)"></i></div></div>
+    <div class="li"><div class="k">引流成本率</div>
+      <div class="v">${costR.toFixed(1)}<small>% / 上限 ${L.cost.target.toFixed(0)}%</small></div>
+      <div class="s">成本 ${L.cost.mtd.toLocaleString('zh-CN')} 元 · ${costR<=L.cost.target?'达标':'超标'}</div>
+      <div class="bar"><i style="width:${Math.min(100,pct(costR,L.cost.target*1.5))}%;background:var(--amber)"></i></div></div>`;
+
+  // 趋势
+  const last=d.daily.slice(-10), mx=Math.max(1,...last.map(x=>x.gmv)), lastI=last.length-1;
+  document.getElementById('trend').innerHTML = last.map((x,i)=>`
+    <div class="col ${i===lastI?'hi':''}" title="${x.date} ${fmt(x.gmv)} 万">
+      <i style="height:${Math.max(2,x.gmv/mx*76).toFixed(0)}px"></i>
+      <span>${x.date.slice(5).replace('-','/')}</span></div>`).join('')
+    || '<div style="padding:20px;color:#8b98a6;font-size:12px">暂无数据</div>';
+  if(last.length){document.getElementById('tx0').textContent=last[0].date;document.getElementById('tx1').textContent=last[last.length-1].date;}
+
+  document.getElementById('updated').textContent = '更新时间：' + d.updated;
+}
+</script>
+</body>
+</html>
