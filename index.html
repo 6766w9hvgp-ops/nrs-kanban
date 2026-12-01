@@ -114,7 +114,7 @@
   <h2>直播间</h2>
   <div class="live" id="live"></div>
 
-  <h2>近 10 天 GMV</h2>
+  <h2>每日 GMV 趋势</h2>
   <div class="card" style="padding-bottom:0">
     <div class="trend" id="trend"></div>
     <div class="trend-x"><span id="tx0">—</span><span id="tx1">—</span></div>
@@ -180,22 +180,20 @@ function render(d){
       <td class="n ${c}">${p.target?r.toFixed(1)+'%':'—'}</td></tr>`;
   }).join('');
 
-  // 直播
+  // 直播：团购券成交 + 整体核销率 + 4 个拆分指标
   const L=d.live;
-  const ordR=pct(L.order.mtd,L.order.target), realR=pct(L.rate.mtd,1), costR=pct(L.cost.mtd,1);
-  document.getElementById('live').innerHTML = `
-    <div class="li"><div class="k">团购券成交</div>
-      <div class="v">${L.order.mtd.toFixed(0)}<small> / ${L.order.target.toFixed(0)} 单</small></div>
-      <div class="s">昨日 ${L.order.yest.toFixed(0)} 单 · 达成 ${ordR.toFixed(1)}%</div>
-      <div class="bar"><i style="width:${Math.min(100,ordR)}%;background:var(--blue2)"></i></div></div>
-    <div class="li"><div class="k">整体核销率</div>
-      <div class="v">${realR.toFixed(1)}<small>% / ${L.rate.target.toFixed(0)}%</small></div>
-      <div class="s">核销 ${L.rate.mtd_n.toFixed(0)} 单 · 留资 ${L.leads.toFixed(0)}</div>
-      <div class="bar"><i style="width:${Math.min(100,pct(realR,L.rate.target))}%;background:var(--green)"></i></div></div>
-    <div class="li"><div class="k">引流成本率</div>
-      <div class="v">${costR.toFixed(1)}<small>% / 上限 ${L.cost.target.toFixed(0)}%</small></div>
-      <div class="s">成本 ${L.cost.mtd.toLocaleString('zh-CN')} 元 · ${costR<=L.cost.target?'达标':'超标'}</div>
-      <div class="bar"><i style="width:${Math.min(100,pct(costR,L.cost.target*1.5))}%;background:var(--amber)"></i></div></div>`;
+  const ordR=pct(L.order.mtd,L.order.target), realR=L.rate.mtd;
+  const card=(k,v,t,u,s,color)=>`<div class="li"><div class="k">${k}</div>
+      <div class="v">${v.toFixed(0)}<small> / ${t.toFixed(0)} ${u}</small></div>
+      <div class="s">${s}</div>
+      <div class="bar"><i style="width:${Math.min(100,pct(v,t))}%;background:${color}"></i></div></div>`;
+  document.getElementById('live').innerHTML =
+    card('团购券成交',L.order.mtd,L.order.target,'单',`昨日 ${L.order.yest.toFixed(0)} 单 · 达成 ${ordR.toFixed(1)}%`,'var(--blue2)')+
+    card('整体核销率',realR,L.rate.target,'%',`核销 ${L.rate.mtd_n.toFixed(0)} 单 · 留资 ${L.leads.toFixed(0)}`,'var(--green)')+
+    card('① 引流品团购成交',L.lead_order.mtd,L.lead_order.target,'单',`昨日 ${L.lead_order.yest.toFixed(0)} 单`,'#0ea5e9')+
+    card('② 大件成交',L.big_order.mtd,L.big_order.target,'台',`昨日 ${L.big_order.yest.toFixed(0)} 台`,'#8b5cf6')+
+    card('③ 引流核销',L.lead_use.mtd,L.lead_use.target,'单',`昨日 ${L.lead_use.yest.toFixed(0)} 单`,'var(--amber)')+
+    card('④ 大件核销',L.big_use.mtd,L.big_use.target,'台',`昨日 ${L.big_use.yest.toFixed(0)} 台`,'#ec4899');
 
   // 趋势
   const last=d.daily.slice(-10), mx=Math.max(1,...last.map(x=>x.gmv)), lastI=last.length-1;
