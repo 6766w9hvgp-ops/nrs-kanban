@@ -3,7 +3,7 @@
  "day": "2026-12-01",
  "days_elapsed": 1,
  "month_days": 31,
- "updated": "2026-12-02 09:42",
+ "updated": "2026-12-02 09:43",
  "total": {
   "target": 355.0,
   "mtd": 10.97,
@@ -76,6 +76,11 @@
    "mtd_n": 17.0
   },
   "leads": 38.0,
+  "lead_break": {
+   "吕巧巧": 23,
+   "戴若荞": 10,
+   "门店自然": 5
+  },
   "spend": 393.15,
   "lead_order": {
    "target": 640.0,
