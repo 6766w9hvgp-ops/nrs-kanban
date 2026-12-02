@@ -3,7 +3,7 @@
  "day": "2026-12-01",
  "days_elapsed": 1,
  "month_days": 31,
- "updated": "2026-12-02 09:34",
+ "updated": "2026-12-02 09:38",
  "total": {
   "target": 355.0,
   "mtd": 10.97,
@@ -58,10 +58,10 @@
   },
   {
    "name": "张超逸",
-   "mtd": 0.0,
-   "yest": 0.0,
+   "mtd": 1.33,
+   "yest": 1.33,
    "filled": true,
-   "share": 0.0
+   "share": 12.1
   }
  ],
  "live": {
