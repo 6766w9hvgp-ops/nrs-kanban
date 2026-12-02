@@ -3,7 +3,7 @@
  "day": "2026-12-01",
  "days_elapsed": 1,
  "month_days": 31,
- "updated": "2026-12-02 09:32",
+ "updated": "2026-12-02 09:33",
  "total": {
   "target": 355.0,
   "mtd": 10.97,
@@ -72,7 +72,7 @@
   },
   "rate": {
    "target": 34.0,
-   "mtd": 100.0,
+   "mtd": 44.7,
    "mtd_n": 17.0
   },
   "leads": 38.0,
