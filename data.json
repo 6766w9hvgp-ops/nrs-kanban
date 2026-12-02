@@ -1,31 +1,31 @@
 {
  "month": "2026-12",
- "day": "2026-12-01",
- "days_elapsed": 1,
+ "day": "2026-12-02",
+ "days_elapsed": 2,
  "month_days": 31,
- "updated": "2026-12-01 15:03",
+ "updated": "2026-12-02 09:17",
  "total": {
   "target": 355.0,
-  "mtd": 0.0,
+  "mtd": 10.97,
   "yest": 0.0
  },
  "platforms": [
   {
    "name": "京东到家",
    "target": 300.0,
-   "mtd": 0.0,
+   "mtd": 10.87,
    "yest": 0.0
   },
   {
    "name": "美团",
    "target": 20.0,
-   "mtd": 0.0,
+   "mtd": 0.09,
    "yest": 0.0
   },
   {
    "name": "饿了么",
    "target": 5.0,
-   "mtd": 0.0,
+   "mtd": 0.01,
    "yest": 0.0
   },
   {
@@ -44,17 +44,17 @@
  "people": [
   {
    "name": "赵旭",
-   "mtd": 0.0,
+   "mtd": 10.88,
    "yest": 0.0,
    "filled": false,
-   "share": 0.0
+   "share": 99.2
   },
   {
    "name": "高志宏",
-   "mtd": 0.0,
+   "mtd": 0.09,
    "yest": 0.0,
    "filled": false,
-   "share": 0.0
+   "share": 0.8
   },
   {
    "name": "张超逸",
@@ -75,7 +75,7 @@
    "mtd": 0.0,
    "mtd_n": 0.0
   },
-  "leads": 0.0,
+  "leads": 38.0,
   "lead_order": {
    "target": 640.0,
    "mtd": 0.0,
@@ -97,5 +97,10 @@
    "yest": 0.0
   }
  },
- "daily": []
+ "daily": [
+  {
+   "date": "2026-12-01",
+   "gmv": 10.97
+  }
+ ]
 }
