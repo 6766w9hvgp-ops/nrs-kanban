@@ -30,6 +30,7 @@
   .bmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-top:8px}
 
   h2{font-size:15px;font-weight:700;margin:24px 20px 10px;color:#0f2f4f;display:flex;align-items:center;gap:8px}
+  h2 em{font-style:normal;font-size:10.5px;font-weight:500;color:var(--ink3);letter-spacing:0}
   h2::before{content:"";width:3px;height:14px;background:var(--blue2);border-radius:2px}
   .card{background:var(--card);margin:0 14px;border-radius:16px;box-shadow:0 2px 12px rgba(20,40,70,.06);overflow:hidden}
   .card.pad{padding:14px 16px}
@@ -44,6 +45,17 @@
   .rank .track>i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#5b96ff);border-radius:5px}
   .rank .val{width:86px;flex:none;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
   .rank .val em{display:block;font-style:normal;font-size:10.5px;font-weight:500;color:var(--ink3)}
+  .drow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .drow:last-of-type{border-bottom:0}
+  .dname{width:76px;flex:none;font-size:14px;font-weight:700}
+  .drow.win .dname{color:#b45309}
+  .dbar{flex:1;height:10px;background:#eef2f7;border-radius:6px;overflow:hidden}
+  .dbar>i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#dc2626);border-radius:6px}
+  .dval{width:78px;flex:none;text-align:right;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .dval em{display:block;font-style:normal;font-size:10px;font-weight:500;color:var(--ink3)}
+  .dfoot{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.5}
+  .dfoot b{color:#c0392b}
+  .dnat{white-space:nowrap;color:#9aa8b8}
 
   table{width:100%;border-collapse:collapse}
   th{background:#f7f9fc;color:#33506e;font-size:11.5px;font-weight:600;padding:10px 12px;text-align:left;white-space:nowrap}
@@ -111,7 +123,10 @@
     </table>
   </div>
 
-  <h2>直播间</h2>
+  <h2>直播间 · 留资龙虎榜 <em>同场竞技，不进则退</em></h2>
+  <div class="card" id="duel" style="padding:14px 16px"></div>
+
+  <h2>直播间战报 <em>留资就是成交，核销才是真业绩</em></h2>
   <div class="live" id="live"></div>
 
   <h2>每日 GMV 趋势</h2>
@@ -180,11 +195,28 @@ function render(d){
       <td class="n ${c}">${p.target?r.toFixed(1)+'%':'—'}</td></tr>`;
   }).join('');
 
-  // 直播：团购券成交 + 整体核销率 + 4 个拆分指标
+  // 留资龙虎榜
   const L=d.live;
+  const lb=L.lead_break||{};
+  const staff=Object.entries(lb).filter(([k])=>k!=='门店自然').sort((a,b)=>b[1]-a[1]);
+  const nat=lb['门店自然']||0, tot=Object.values(lb).reduce((a,b)=>a+b,0)||1;
+  if(staff.length){
+    const gap=staff[0][1]-(staff[1]?staff[1][1]:0);
+    document.getElementById('duel').innerHTML=
+      staff.map(([nm,v],i)=>{
+        const pc=(v/tot*100);
+        return `<div class="drow${i===0?' win':''}">
+          <div class="dname">${i===0?'👑':''}${nm}</div>
+          <div class="dbar"><i style="width:${Math.min(100,pc*2.2)}%"></i></div>
+          <div class="dval">${v}<em>条 · ${pc.toFixed(0)}%</em></div></div>`;
+      }).join('')+
+      `<div class="dfoot">${gap>0?`<b>${staff[0][0]}</b> 领先 ${gap} 条 —— ${staff[1]?staff[1][0]+' 今天只追 '+(gap+1)+' 条就能反超':'保持住，这就是标杆的速度'}`:'并列冲刺：谁先拉开 5 条，谁就是本月第一人'}<span class="dnat">门店自然 ${nat} 条</span></div>`;
+  } else { document.getElementById('duel').style.display='none'; }
+
+  // 直播：团购券成交 + 整体核销率 + 4 个拆分指标
   const ordR=pct(L.order.mtd,L.order.target), realR=L.rate.mtd;
   const card=(k,v,t,u,s,color)=>`<div class="li"><div class="k">${k}</div>
-      <div class="v">${v.toFixed(0)}<small> / ${t.toFixed(0)} ${u}</small></div>
+      <div class="v">${u==='%'?v.toFixed(1):v.toFixed(0)}<small> / ${t.toFixed(0)} ${u}</small></div>
       <div class="s">${s}</div>
       <div class="bar"><i style="width:${Math.min(100,pct(v,t))}%;background:${color}"></i></div></div>`;
   document.getElementById('live').innerHTML =
