@@ -1,32 +1,32 @@
 {
  "month": "2026-12",
- "day": "2026-12-02",
- "days_elapsed": 2,
+ "day": "2026-12-01",
+ "days_elapsed": 1,
  "month_days": 31,
  "updated": "2026-12-02 09:17",
  "total": {
   "target": 355.0,
   "mtd": 10.97,
-  "yest": 0.0
+  "yest": 10.97
  },
  "platforms": [
   {
    "name": "京东到家",
    "target": 300.0,
    "mtd": 10.87,
-   "yest": 0.0
+   "yest": 10.87
   },
   {
    "name": "美团",
    "target": 20.0,
    "mtd": 0.09,
-   "yest": 0.0
+   "yest": 0.09
   },
   {
    "name": "饿了么",
    "target": 5.0,
    "mtd": 0.01,
-   "yest": 0.0
+   "yest": 0.01
   },
   {
    "name": "抖音",
@@ -45,22 +45,22 @@
   {
    "name": "赵旭",
    "mtd": 10.88,
-   "yest": 0.0,
-   "filled": false,
+   "yest": 10.88,
+   "filled": true,
    "share": 99.2
   },
   {
    "name": "高志宏",
    "mtd": 0.09,
-   "yest": 0.0,
-   "filled": false,
+   "yest": 0.09,
+   "filled": true,
    "share": 0.8
   },
   {
    "name": "张超逸",
    "mtd": 0.0,
    "yest": 0.0,
-   "filled": false,
+   "filled": true,
    "share": 0.0
   }
  ],
