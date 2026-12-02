@@ -189,7 +189,7 @@ function render(d){
       <div class="bar"><i style="width:${Math.min(100,pct(v,t))}%;background:${color}"></i></div></div>`;
   document.getElementById('live').innerHTML =
     card('团购券成交',L.order.mtd,L.order.target,'单',`昨日 ${L.order.yest.toFixed(0)} 单 · 达成 ${ordR.toFixed(1)}%`,'var(--blue2)')+
-    card('整体核销率',realR,L.rate.target,'%',`核销 ${L.rate.mtd_n.toFixed(0)} 单 · 留资 ${L.leads.toFixed(0)}`,'var(--green)')+
+    card('整体核销率',realR,L.rate.target,'%',`核销 ${L.rate.mtd_n.toFixed(0)} 单 · 留资 ${L.leads.toFixed(0)} 条 · 投流 ¥${(L.spend||0).toFixed(0)}`,'var(--green)')+
     card('① 引流品团购成交',L.lead_order.mtd,L.lead_order.target,'单',`昨日 ${L.lead_order.yest.toFixed(0)} 单`,'#0ea5e9')+
     card('② 大件成交',L.big_order.mtd,L.big_order.target,'台',`昨日 ${L.big_order.yest.toFixed(0)} 台`,'#8b5cf6')+
     card('③ 引流核销',L.lead_use.mtd,L.lead_use.target,'单',`昨日 ${L.lead_use.yest.toFixed(0)} 单`,'var(--amber)')+
