@@ -1,32 +1,32 @@
 {
  "month": "2026-12",
- "day": "2026-12-24",
- "days_elapsed": 24,
+ "day": "2026-12-25",
+ "days_elapsed": 25,
  "month_days": 31,
- "updated": "2026-12-25 08:19",
+ "updated": "2026-12-26 15:28",
  "total": {
   "target": 355.0,
-  "mtd": 285.33,
-  "yest": 8.8
+  "mtd": 294.24,
+  "yest": 8.91
  },
  "platforms": [
   {
    "name": "京东到家",
    "target": 300.0,
-   "mtd": 225.7,
-   "yest": 7.01
+   "mtd": 233.03,
+   "yest": 7.33
   },
   {
    "name": "美团",
    "target": 20.0,
-   "mtd": 35.82,
-   "yest": 1.81
+   "mtd": 35.57,
+   "yest": -0.25
   },
   {
    "name": "饿了么",
    "target": 5.0,
-   "mtd": 2.8,
-   "yest": 0.0
+   "mtd": 4.5,
+   "yest": 1.7
   },
   {
    "name": "抖音",
@@ -37,74 +37,73 @@
   {
    "name": "天猫",
    "target": 15.0,
-   "mtd": 8.17,
-   "yest": -0.02
+   "mtd": 8.3,
+   "yest": 0.13
   }
  ],
  "people": [
   {
    "name": "赵旭",
-   "mtd": 249.51,
-   "yest": 6.99,
+   "mtd": 258.67,
+   "yest": 9.16,
    "filled": true,
-   "share": 87.4
+   "share": 87.9
   },
   {
    "name": "高志宏",
-   "mtd": 35.82,
-   "yest": 1.81,
+   "mtd": 35.57,
+   "yest": -0.25,
    "filled": true,
-   "share": 12.6
+   "share": 12.1
   },
   {
    "name": "张超逸",
-   "mtd": 25.64,
-   "yest": 0.76,
+   "mtd": 27.66,
+   "yest": 2.02,
    "filled": true,
-   "share": 9.0
+   "share": 9.4
   }
  ],
  "live": {
   "order": {
    "target": 800.0,
-   "mtd": 761.0,
-   "yest": 36.0
+   "mtd": 771.0,
+   "yest": 10.0
   },
   "rate": {
    "target": 34.0,
-   "mtd": 53.1,
-   "mtd_n": 400.0
+   "mtd": 53.6,
+   "mtd_n": 407.0
   },
-  "leads": 761.0,
+  "leads": 771.0,
   "lead_break": {
-   "吕巧巧": 314.0,
-   "戴若荞": 387.0,
+   "吕巧巧": 320.0,
+   "戴若荞": 391.0,
    "门店": 65.0
   },
   "lead_today": {
-   "戴若荞": 16,
-   "吕巧巧": 15,
-   "门店": 5
+   "吕巧巧": 6,
+   "戴若荞": 4
   },
-  "spend": 15882.69,
+  "spend": 16230.69,
   "lead_order": {
    "target": 640.0,
-   "mtd": 405.0,
-   "yest": 7.0
+   "mtd": 410.0,
+   "yest": 5.0
   },
   "big_order": {
    "target": 160.0,
-   "mtd": 44.0,
+   "mtd": 46.0,
    "yest": 2.0
   },
   "lead_use": {
    "target": 192.0,
-   "mtd": 359.0,
-   "yest": 7.0
+   "mtd": 364.0,
+   "yest": 5.0
   },
   "big_use": {
    "target": 80.0,
-   "mtd": 41.0,
+   "mtd": 43.0,
    "yest": 2.0
   }
  },
@@ -204,6 +203,10 @@
   {
    "date": "2026-12-24",
    "gmv": 8.8
+  },
+  {
+   "date": "2026-12-25",
+   "gmv": 8.91
   }
  ]
 }
